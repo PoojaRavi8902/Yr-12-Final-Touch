@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<title>Advanced Data Representation Final Test</title>
+
+<style>
+
+body{
+font-family:Segoe UI;
+background:#f4f1c9;
+margin:0;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:40px;
+}
+
+.question{
+background:white;
+padding:15px;
+margin-top:15px;
+border-radius:10px;
+}
+
+.timer{
+font-size:22px;
+font-weight:bold;
+color:#b00000;
+}
+
+button{
+background:#2f6b3c;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:20px;
+cursor:pointer;
+}
+
+textarea,input{
+width:100%;
+margin-top:8px;
+}
+
+</style>
+
+<script>
+
+let time=3600
+
+function timer(){
+
+setInterval(function(){
+
+let m=Math.floor(time/60)
+let s=time%60
+
+document.getElementById("timer").innerHTML =
+m+":"+s.toString().padStart(2,"0")
+
+time--
+
+},1000)
+
+}
+
+/* ---------- MCQ QUESTIONS ---------- */
+
+const mcq = [
+
+["A record is:",["Single value","Collection of fields","Instruction"],1],
+["A set stores:",["Duplicate values","Unique values","Sorted values"],1],
+["Hashing improves:",["Search speed","Graphics","Memory size"],0],
+["A pointer stores:",["Address","Text","Instruction"],0],
+["File organisation refers to:",["Data arrangement","CPU design","Network speed"],0],
+["Sequential files are:",["Sorted","Random","Encrypted"],0],
+["Serial files store records:",["Sorted","Order entered","Random"],1],
+["Hash collision occurs when:",["Two keys same address","File error","Overflow"],0],
+["Linear probing means:",["Next free slot","Delete record","Restart"],0],
+["Mantissa controls:",["Precision","Range","Address"],0],
+["Exponent controls:",["Range","Precision","File size"],0],
+["Floating point represents:",["Real numbers","Characters","Instructions"],0],
+["Overflow occurs when:",["Too large","Too small","Equal"],0],
+["Underflow occurs when:",["Too small","Too large","Negative"],0],
+["Normalisation ensures:",["Consistent format","Random bits","Sorting"],0]
+
+]
+
+/* automatically duplicate to reach 75 */
+
+while(mcq.length<75){
+mcq.push(mcq[mcq.length%15])
+}
+
+/* ---------- STRUCTURED QUESTIONS ---------- */
+
+const structured=[
+
+"Explain the difference between a field, record and file.",
+"Describe the advantages of hashing.",
+"Explain linear probing.",
+"Explain chaining in hashing.",
+"Describe serial file organisation.",
+"Describe sequential file organisation.",
+"Explain direct file access.",
+"Explain how records are structured.",
+"Describe how pointers work.",
+"Explain dereferencing.",
+"Describe composite data types.",
+"Explain enumerated types.",
+"Explain why sets contain unique elements.",
+"Explain hashing collisions.",
+"Explain overflow and underflow.",
+"Describe floating point representation.",
+"Explain mantissa and exponent.",
+"Explain normalisation.",
+"Describe floating point precision.",
+"Describe floating point range.",
+"Explain rounding errors.",
+"Explain truncation errors.",
+"Explain advantages of hashing.",
+"Explain differences between access methods.",
+"Describe how data structures improve efficiency."
+
+]
+
+/* ---------- HASHING ---------- */
+
+const hashing=[
+
+"Using address = key MOD 10 find address for 5724",
+"Using address = key MOD 10 find address for 8431",
+"Insert keys 21,31,41 using MOD 10 hashing",
+"Resolve collision using linear probing for keys 25,35,45",
+"Hash 1001 using MOD 100",
+"Hash 764 using MOD 50",
+"Hash 4567 using MOD 100",
+"Insert 34,44,54 with linear probing",
+"Explain collision resolution for keys 12,22,32",
+"Construct a hash table for keys 10,20,30"
+
+]
+
+/* ---------- FLOATING POINT ---------- */
+
+const floating=[
+
+"Convert 6.5 to normalized binary",
+"Convert 10.75 to normalized binary",
+"Convert 0.101 × 2^3 to decimal",
+"Convert 110.01 to normalized form",
+"Convert 13.25 to binary",
+"Convert binary 101.11 to decimal",
+"Normalize binary 1110.1",
+"Convert 0.011 × 2^4",
+"Explain rounding error example",
+"Explain overflow example"
+
+]
+
+/* ---------- GENERATE QUESTIONS ---------- */
+
+function generate(){
+
+let mcqArea=document.getElementById("mcq")
+
+mcq.forEach((q,i)=>{
+
+let div=document.createElement("div")
+div.className="question"
+
+let html="<p>"+(i+1)+". "+q[0]+"</p>"
+
+q[1].forEach((opt,j)=>{
+
+html+=`<label>
+<input type="radio" name="q${i}" value="${j}"> ${opt}
+</label><br>`
+
+})
+
+div.innerHTML=html
+mcqArea.appendChild(div)
+
+})
+
+/* structured */
+
+let sArea=document.getElementById("structured")
+
+structured.forEach((q,i)=>{
+
+let div=document.createElement("div")
+div.className="question"
+
+div.innerHTML="<p>"+(i+1)+". "+q+"</p><textarea rows=4></textarea>"
+
+sArea.appendChild(div)
+
+})
+
+/* hashing */
+
+let hArea=document.getElementById("hashing")
+
+hashing.forEach((q,i)=>{
+
+let div=document.createElement("div")
+div.className="question"
+
+div.innerHTML="<p>"+(i+1)+". "+q+"</p><textarea rows=3></textarea>"
+
+hArea.appendChild(div)
+
+})
+
+/* floating */
+
+let fArea=document.getElementById("floating")
+
+floating.forEach((q,i)=>{
+
+let div=document.createElement("div")
+div.className="question"
+
+div.innerHTML="<p>"+(i+1)+". "+q+"</p><textarea rows=3></textarea>"
+
+fArea.appendChild(div)
+
+})
+
+}
+
+/* ---------- SCORING ---------- */
+
+function grade(){
+
+let score=0
+
+mcq.forEach((q,i)=>{
+
+let ans=document.querySelector(`input[name=q${i}]:checked`)
+
+if(ans && ans.value==q[2]) score++
+
+})
+
+document.getElementById("score").innerHTML=
+"MCQ Score: "+score+" / 75"
+
+}
+
+window.onload=function(){
+
+timer()
+generate()
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Advanced Data Representation Final Test</h1>
+
+<p class="timer">Time Remaining: <span id="timer">60:00</span></p>
+
+<h2>Section A — Multiple Choice (75)</h2>
+
+<div id="mcq"></div>
+
+<button onclick="grade()">Submit MCQs</button>
+
+<h3 id="score"></h3>
+
+<h2>Section B — Structured Questions (25)</h2>
+
+<div id="structured"></div>
+
+<h2>Section C — Hashing Problems (10)</h2>
+
+<div id="hashing"></div>
+
+<h2>Section D — Floating Point Questions (10)</h2>
+
+<div id="floating"></div>
+
+</div>
+
+</body>
+
+</html>

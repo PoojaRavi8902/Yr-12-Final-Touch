@@ -1,0 +1,175 @@
+body{
+font-family: 'Segoe UI', Arial, sans-serif;
+margin:0;
+background:#f4f1c9;
+color:#1e4a32;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:#f4f1c9;
+border-bottom:1px solid #dcd8a5;
+}
+
+.logo{
+font-weight:700;
+font-size:22px;
+}
+
+/* NAVIGATION */
+
+nav a{
+margin-left:30px;
+text-decoration:none;
+font-weight:600;
+color:#1e4a32;
+}
+
+/* MAIN LESSON AREA */
+
+.lesson-container{
+max-width:1200px;
+margin:auto;
+padding:40px;
+}
+
+.lesson-title{
+font-size:42px;
+font-weight:800;
+margin-bottom:10px;
+}
+
+/* GRID */
+
+.lesson-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+margin-top:30px;
+}
+
+/* CONTENT CARDS */
+
+.card{
+background:white;
+border-radius:20px;
+padding:30px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.diagram-card{
+background:#f7f7e4;
+border-radius:20px;
+padding:30px;
+text-align:center;
+}
+
+/* EXERCISE BOX */
+
+.exercise{
+background:#fff6cc;
+padding:22px;
+border-radius:16px;
+margin-top:20px;
+}
+
+/* QUIZ */
+
+.quiz{
+margin-top:20px;
+padding:20px;
+background:#fff6cc;
+border-radius:15px;
+}
+
+/* BUTTONS */
+
+button{
+background:#2f6b3c;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:25px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#25562f;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:60px;
+padding:30px;
+text-align:center;
+font-size:14px;
+color:#2d4d35;
+}
+
+/* SVG */
+
+svg{
+width:100%;
+max-width:400px;
+}
+
+/* FLOATING ANIMATION */
+
+.animate{
+animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+/* PROGRESS TRACKER */
+
+.progress-container{
+width:100%;
+background:#e5e5b8;
+border-radius:20px;
+margin-top:12px;
+overflow:hidden;
+}
+
+.progress-bar{
+width:0%;
+background:#2f6b3c;
+color:white;
+text-align:center;
+padding:6px;
+border-radius:20px;
+font-size:14px;
+font-weight:bold;
+transition:width 0.5s;
+}
+
+/* BINARY BOX */
+
+.binary-box{
+font-family:monospace;
+font-size:22px;
+background:#f7f6e3;
+padding:8px 12px;
+border-radius:6px;
+display:inline-block;
+margin-top:8px;
+}
+
+/* STEP ANIMATION FOR DIAGRAMS */
+
+.animate-step{
+opacity:0;
+transform:translateY(10px);
+transition:all 0.6s ease;
+}

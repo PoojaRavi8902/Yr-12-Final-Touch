@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lesson 9 — File Access Methods</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+
+<style>
+
+.section{
+margin-top:40px;
+}
+
+.info-box{
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+margin-bottom:25px;
+}
+
+.diagram{
+background:#f6f5db;
+border-radius:20px;
+padding:30px;
+margin-top:20px;
+text-align:center;
+}
+
+.quiz{
+background:#fff7c9;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.access{
+animation:scan 3s infinite;
+}
+
+@keyframes scan{
+0%{transform:translateX(0)}
+50%{transform:translateX(20px)}
+100%{transform:translateX(0)}
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+border:1px solid #ccc;
+padding:10px;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+
+<body style="background:#f4f1c9;font-family:Segoe UI">
+
+<header style="padding:25px 40px;border-bottom:1px solid #ddd">
+
+<h2 style="color:#1e4a32">
+9618 • Advanced Data Representation
+</h2>
+
+</header>
+
+
+
+<div class="lesson-container">
+
+<h1 class="lesson-title">
+Lesson 9 — File Access Methods
+</h1>
+
+<p style="font-size:18px">
+
+File organisation describes how records are stored.
+File access methods describe how records are retrieved.
+
+Understanding this difference is essential in file system design.
+
+</p>
+
+
+
+<!-- SEQUENTIAL ACCESS -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Sequential Access</h2>
+
+<p>
+
+Records are accessed one after another from the beginning of the file.
+
+</p>
+
+<p>
+
+To find a particular record, the system must scan through previous
+records until it reaches the desired one.
+
+</p>
+
+</div>
+
+
+<div class="diagram">
+
+<h3>Sequential Access Process</h3>
+
+<svg viewBox="0 0 420 200">
+
+<rect x="30" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<rect x="110" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<rect x="190" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<rect x="270" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<text x="55" y="105">R1</text>
+<text x="135" y="105">R2</text>
+<text x="215" y="105">R3</text>
+<text x="295" y="105">R4</text>
+
+<circle class="access" cx="65" cy="60" r="10" fill="#2f6b3c"/>
+
+</svg>
+
+</div>
+
+</div>
+
+
+
+<!-- DIRECT ACCESS -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Direct (Random) Access</h2>
+
+<p>
+
+Records can be accessed immediately using their address or key.
+
+</p>
+
+<p>
+
+The system does not need to read previous records.
+
+</p>
+
+</div>
+
+
+<div class="diagram">
+
+<h3>Direct Access</h3>
+
+<svg viewBox="0 0 420 200">
+
+<rect x="30" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<rect x="110" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<rect x="190" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<rect x="270" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<text x="55" y="105">R1</text>
+<text x="135" y="105">R2</text>
+<text x="215" y="105">R3</text>
+<text x="295" y="105">R4</text>
+
+<line x1="210" y1="40" x2="210" y2="80"
+stroke="#2f6b3c"
+stroke-width="3"/>
+
+<circle cx="210" cy="40" r="10" fill="#2f6b3c"/>
+
+</svg>
+
+</div>
+
+</div>
+
+
+
+<!-- REAL WORLD -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Real-World Examples</h2>
+
+<ul>
+
+<li>
+Sequential access is used in magnetic tape systems.
+</li>
+
+<li>
+Direct access is used in databases and disk storage systems.
+</li>
+
+<li>
+Video streaming services access files directly to jump to a specific
+point in a video.
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+
+<!-- COMPARISON -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Comparison</h2>
+
+<table>
+
+<tr>
+<th>Access Method</th>
+<th>Description</th>
+<th>Speed</th>
+</tr>
+
+<tr>
+<td>Sequential</td>
+<td>Records accessed one after another</td>
+<td>Slower for large files</td>
+</tr>
+
+<tr>
+<td>Direct</td>
+<td>Records accessed using an address</td>
+<td>Very fast</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+
+
+<!-- PRACTICE -->
+
+<div class="section">
+
+<div class="quiz">
+
+<h3>Practice Question</h3>
+
+<p>
+
+Why is sequential access inefficient for very large files?
+
+</p>
+
+<button onclick="reveal('a1')">
+Reveal Answer
+</button>
+
+<p id="a1" style="display:none">
+
+Because the system must read many records before reaching
+the required record.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- QUIZ -->
+
+<div class="section">
+
+<div class="quiz">
+
+<h3>Quick Quiz</h3>
+
+<p>
+
+Which access method allows a record to be accessed immediately?
+
+</p>
+
+<label>
+<input type="radio" name="q1" value="a">
+Sequential Access
+</label><br>
+
+<label>
+<input type="radio" name="q1" value="b">
+Direct Access
+</label>
+
+<br><br>
+
+<button onclick="checkAnswer('q1','b')">
+Check Answer
+</button>
+
+<p id="q1Result"></p>
+
+</div>
+
+</div>
+
+
+
+<!-- RECAP -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Lesson Recap</h2>
+
+<ul>
+
+<li>File organisation determines how records are stored.</li>
+
+<li>File access methods determine how records are retrieved.</li>
+
+<li>Sequential access reads records one after another.</li>
+
+<li>Direct access jumps directly to the required record.</li>
+
+</ul>
+
+<h3>Homework</h3>
+
+<p>
+
+Give one real-world example where direct access is necessary.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div style="margin-top:40px">
+
+<a href="lesson10.html">
+
+<button style="padding:14px 26px;font-size:16px">
+
+Next Lesson → Hashing
+
+</button>
+
+</a>
+
+</div>
+
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Lesson 1 — Introduction to Advanced Data Representation</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="script.js"></script>
+
+<style>
+
+.section{
+margin-top:40px;
+}
+
+.info-box{
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+margin-bottom:25px;
+}
+
+.diagram{
+background:#f6f5db;
+border-radius:20px;
+padding:30px;
+margin-top:20px;
+text-align:center;
+}
+
+svg{
+width:100%;
+max-width:420px;
+}
+
+.fade{
+animation:fadeIn 1.2s ease-in;
+}
+
+@keyframes fadeIn{
+0%{opacity:0}
+100%{opacity:1}
+}
+
+.float{
+animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+.quiz{
+background:#fff7c9;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+button{
+background:#2f6b3c;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:20px;
+cursor:pointer;
+}
+
+button:hover{
+background:#224e2c;
+}
+
+</style>
+
+</head>
+
+
+<body style="background:#f4f1c9;font-family:Segoe UI">
+
+<header style="padding:25px 40px;border-bottom:1px solid #ddd">
+
+<h2 style="color:#1e4a32">
+9618 • Advanced Data Representation
+</h2>
+
+<!-- PROGRESS BAR -->
+
+<div class="progress-container">
+<div id="progressBar" class="progress-bar">0%</div>
+</div>
+
+</header>
+
+
+
+<div style="max-width:1100px;margin:auto;padding:40px">
+
+<h1 style="font-size:48px;color:#1e4a32">
+Lesson 1 — Introduction to Advanced Data Representation
+</h1>
+
+<p style="font-size:18px">
+In A Level Computer Science, we go beyond simple data types such as integers and
+characters. Real-world systems require more powerful ways to organise,
+store and retrieve information efficiently.
+</p>
+
+This topic introduces advanced ways computers represent complex data.
+
+
+
+<div class="section">
+
+<div class="info-box fade">
+
+<h2>What is Data Representation?</h2>
+
+<p>
+
+Data representation refers to the way information is stored inside a computer
+system using binary patterns.
+
+</p>
+
+<p>
+
+At basic levels we study:
+
+</p>
+
+<ul>
+
+<li>Binary numbers</li>
+
+<li>Hexadecimal</li>
+
+<li>Character encoding</li>
+
+<li>Images and sound representation</li>
+
+</ul>
+
+However, modern software systems handle <b>complex structures of data</b>.
+
+<p>
+
+Advanced data representation allows us to organise data into meaningful
+structures that support efficient storage and processing.
+
+</p>
+
+</div>
+
+
+
+<div class="diagram">
+
+<h3>Computer Data Representation Layers</h3>
+
+<svg class="float" viewBox="0 0 400 260">
+
+<rect x="130" y="20" width="140" height="40" rx="12"
+fill="#d7f2d0" stroke="#1e4a32"/>
+
+<text x="165" y="45">Applications</text>
+
+<rect x="130" y="80" width="140" height="40" rx="12"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<text x="165" y="105">Data Structures</text>
+
+<rect x="130" y="140" width="140" height="40" rx="12"
+fill="#f4ffe9" stroke="#1e4a32"/>
+
+<text x="165" y="165">Binary Data</text>
+
+<rect x="130" y="200" width="140" height="40" rx="12"
+fill="#fdf7cc" stroke="#1e4a32"/>
+
+<text x="175" y="225">Bits</text>
+
+</svg>
+
+</div>
+
+</div>
+
+
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Why Advanced Representation is Needed</h2>
+
+<p>
+
+Large systems such as:
+
+</p>
+
+<ul>
+
+<li>Banking databases</li>
+
+<li>Operating systems</li>
+
+<li>Search engines</li>
+
+<li>Airline reservation systems</li>
+
+</ul>
+
+must handle millions of records efficiently.
+
+<p>
+
+Without proper data structures, searching and processing information
+would become extremely slow.
+
+</p>
+
+</div>
+
+
+
+<div class="diagram">
+
+<h3>Example Data Structure Hierarchy</h3>
+
+<svg viewBox="0 0 420 260">
+
+<rect x="160" y="20" width="110" height="45"
+fill="#d7f2d0" stroke="#1e4a32" rx="12"/>
+
+<text x="190" y="48">FILE</text>
+
+<line x1="215" y1="65" x2="215" y2="95" stroke="#1e4a32"/>
+
+<rect x="140" y="95" width="150" height="45"
+fill="#e9f7e6" stroke="#1e4a32" rx="12"/>
+
+<text x="180" y="122">RECORD</text>
+
+<line x1="215" y1="140" x2="215" y2="170" stroke="#1e4a32"/>
+
+<rect x="140" y="170" width="150" height="45"
+fill="#f4ffe9" stroke="#1e4a32" rx="12"/>
+
+<text x="190" y="197">FIELD</text>
+
+</svg>
+
+</div>
+
+</div>
+
+
+
+<div class="section">
+
+<div class="quiz">
+
+<h3>Quick Check</h3>
+
+<p>
+Why do computers need advanced data representation?
+</p>
+
+<button onclick="reveal('a1')">Reveal Answer</button>
+
+<p id="a1" style="display:none">
+
+To store complex data efficiently and allow faster retrieval,
+organisation and processing of large datasets.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Lesson Recap</h2>
+
+<ul>
+
+<li>Data representation describes how information is stored in computers.</li>
+
+<li>Advanced representation is required for complex software systems.</li>
+
+<li>This chapter studies user-defined data types, files, hashing and floating point numbers.</li>
+
+</ul>
+
+<h3>Homework</h3>
+
+<p>
+Research how a <b>bank database system</b> stores customer records.
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- MARK LESSON COMPLETE BUTTON -->
+
+<div style="margin-top:30px">
+
+<button onclick="markDone('lesson1')">
+Mark Lesson Complete
+</button>
+
+</div>
+
+
+
+<div style="margin-top:40px">
+
+<a href="lesson2.html">
+
+<button style="padding:14px 26px;font-size:16px">
+
+Next Lesson → User-defined Data Types
+
+</button>
+
+</a>
+
+</div>
+
+
+
+</div>
+
+</body>
+</html>

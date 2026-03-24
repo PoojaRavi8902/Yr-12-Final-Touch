@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lesson 7 — Choosing Suitable User-defined Data Types</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+
+<style>
+
+.section{
+margin-top:40px;
+}
+
+.info-box{
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+margin-bottom:25px;
+}
+
+.diagram{
+background:#f6f5db;
+border-radius:20px;
+padding:30px;
+margin-top:20px;
+text-align:center;
+}
+
+.quiz{
+background:#fff7c9;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.float{
+animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-8px)}
+100%{transform:translateY(0)}
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+border:1px solid #ccc;
+padding:10px;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+
+<body style="background:#f4f1c9;font-family:Segoe UI">
+
+<header style="padding:25px 40px;border-bottom:1px solid #ddd">
+
+<h2 style="color:#1e4a32">
+9618 • Advanced Data Representation
+</h2>
+
+</header>
+
+
+
+<div class="lesson-container">
+
+<h1 class="lesson-title">
+Lesson 7 — Choosing Suitable User-defined Data Types
+</h1>
+
+<p style="font-size:18px">
+
+Different user-defined data types are suitable for different situations.
+
+Choosing the correct type helps programs become easier to read,
+more efficient, and less prone to errors.
+
+In this lesson we compare the main user-defined data types introduced
+in this chapter.
+
+</p>
+
+
+
+<!-- SECTION -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Summary of User-defined Data Types</h2>
+
+<table>
+
+<tr>
+<th>Data Type</th>
+<th>Description</th>
+<th>Typical Use</th>
+</tr>
+
+<tr>
+<td>Enumerated Type</td>
+<td>A variable that can store one value from a fixed list</td>
+<td>Days of week, traffic light states</td>
+</tr>
+
+<tr>
+<td>Pointer</td>
+<td>A variable storing the memory address of another variable</td>
+<td>Dynamic data structures</td>
+</tr>
+
+<tr>
+<td>Set</td>
+<td>A collection of unique values</td>
+<td>Groups of items where duplicates are not allowed</td>
+</tr>
+
+<tr>
+<td>Record</td>
+<td>A structure containing multiple related fields</td>
+<td>Student records, employee data</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+
+
+<!-- DIAGRAM -->
+
+<div class="section">
+
+<div class="diagram">
+
+<h3>Choosing a Data Type</h3>
+
+<svg class="float" viewBox="0 0 420 280">
+
+<rect x="150" y="20" width="120" height="40"
+fill="#d7f2d0" stroke="#1e4a32"/>
+
+<text x="170" y="45">PROBLEM</text>
+
+<line x1="210" y1="60" x2="210" y2="100" stroke="#1e4a32"/>
+
+<rect x="30" y="100" width="120" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<text x="50" y="125">ENUM</text>
+
+<rect x="150" y="100" width="120" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<text x="175" y="125">RECORD</text>
+
+<rect x="290" y="100" width="120" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<text x="320" y="125">SET</text>
+
+<line x1="210" y1="140" x2="210" y2="190" stroke="#1e4a32"/>
+
+<rect x="150" y="190" width="120" height="40"
+fill="#f4ffe9" stroke="#1e4a32"/>
+
+<text x="180" y="215">POINTER</text>
+
+</svg>
+
+</div>
+
+</div>
+
+
+
+<!-- SCENARIOS -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Example Scenarios</h2>
+
+<p>
+
+<b>Scenario 1:</b> A traffic light system storing Red, Amber or Green.
+
+</p>
+
+<p>
+Best choice: <b>Enumerated Type</b>
+</p>
+
+<p>
+
+<b>Scenario 2:</b> A system storing student information including
+name, ID and exam score.
+
+</p>
+
+<p>
+Best choice: <b>Record</b>
+</p>
+
+<p>
+
+<b>Scenario 3:</b> A system storing unique club members.
+
+</p>
+
+<p>
+Best choice: <b>Set</b>
+</p>
+
+<p>
+
+<b>Scenario 4:</b> A dynamic linked list structure.
+
+</p>
+
+<p>
+Best choice: <b>Pointer</b>
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- MISTAKE SPOTTING -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Mistake-Spotting</h2>
+
+<p>
+
+A programmer creates this structure for storing traffic light states:
+
+</p>
+
+<pre>
+
+TYPE TrafficLight
+   Colour : STRING
+ENDTYPE
+
+</pre>
+
+<p>
+
+Why is this a poor design choice?
+
+</p>
+
+</div>
+
+<div class="quiz">
+
+<button onclick="reveal('a1')">
+Reveal Answer
+</button>
+
+<p id="a1" style="display:none">
+
+Using STRING allows invalid values such as "Blue".
+An enumerated type would restrict the values to
+Red, Amber and Green.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- QUIZ -->
+
+<div class="section">
+
+<div class="quiz">
+
+<h3>Quick Quiz</h3>
+
+<p>
+
+Which data type would be most suitable for storing
+information about an employee?
+
+</p>
+
+<label>
+<input type="radio" name="q1" value="a">
+Enumerated Type
+</label><br>
+
+<label>
+<input type="radio" name="q1" value="b">
+Record
+</label><br>
+
+<label>
+<input type="radio" name="q1" value="c">
+Pointer
+</label>
+
+<br><br>
+
+<button onclick="checkAnswer('q1','b')">
+Check Answer
+</button>
+
+<p id="q1Result"></p>
+
+</div>
+
+</div>
+
+
+
+<!-- RECAP -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Lesson Recap</h2>
+
+<ul>
+
+<li>Different problems require different data structures.</li>
+
+<li>Enumerated types represent fixed states.</li>
+
+<li>Records group related data fields.</li>
+
+<li>Sets store unique elements.</li>
+
+<li>Pointers allow dynamic data structures.</li>
+
+</ul>
+
+<h3>Homework</h3>
+
+<p>
+
+For each scenario below, choose the most suitable data type:
+
+</p>
+
+<ul>
+
+<li>Days of the week</li>
+<li>Customer record</li>
+<li>Unique usernames</li>
+<li>Linked list structure</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+
+<div style="margin-top:40px">
+
+<a href="lesson8.html">
+
+<button style="padding:14px 26px;font-size:16px">
+
+Next Lesson → File Organisation
+
+</button>
+
+</a>
+
+</div>
+
+
+
+</div>
+
+</body>
+</html>

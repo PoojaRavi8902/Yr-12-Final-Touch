@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lesson 8 — File Organisation</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+
+<style>
+
+.section{
+margin-top:40px;
+}
+
+.info-box{
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+margin-bottom:25px;
+}
+
+.diagram{
+background:#f6f5db;
+border-radius:20px;
+padding:30px;
+margin-top:20px;
+text-align:center;
+}
+
+.quiz{
+background:#fff7c9;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.float{
+animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-8px)}
+100%{transform:translateY(0)}
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+border:1px solid #ccc;
+padding:10px;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+
+<body style="background:#f4f1c9;font-family:Segoe UI">
+
+<header style="padding:25px 40px;border-bottom:1px solid #ddd">
+
+<h2 style="color:#1e4a32">
+9618 • Advanced Data Representation
+</h2>
+
+</header>
+
+
+
+<div class="lesson-container">
+
+<h1 class="lesson-title">
+Lesson 8 — File Organisation
+</h1>
+
+<p style="font-size:18px">
+
+Large computer systems store massive amounts of data.
+To manage this efficiently, data is organised into a structured hierarchy.
+
+</p>
+
+
+
+<!-- DATA HIERARCHY -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Data Hierarchy</h2>
+
+<p>
+
+Data in files is organised in the following structure:
+
+</p>
+
+<ul>
+
+<li>Field</li>
+<li>Record</li>
+<li>File</li>
+
+</ul>
+
+</div>
+
+
+<div class="diagram">
+
+<h3>Data Organisation Structure</h3>
+
+<svg class="float" viewBox="0 0 420 260">
+
+<rect x="160" y="20" width="120" height="40"
+fill="#d7f2d0" stroke="#1e4a32"/>
+
+<text x="190" y="45">FILE</text>
+
+<line x1="220" y1="60" x2="220" y2="100" stroke="#1e4a32"/>
+
+<rect x="140" y="100" width="160" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<text x="185" y="125">RECORD</text>
+
+<line x1="220" y1="140" x2="220" y2="180" stroke="#1e4a32"/>
+
+<rect x="140" y="180" width="160" height="40"
+fill="#f4ffe9" stroke="#1e4a32"/>
+
+<text x="195" y="205">FIELD</text>
+
+</svg>
+
+</div>
+
+</div>
+
+
+
+<!-- FIELD RECORD FILE -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Field, Record and File</h2>
+
+<p>
+
+<b>Field</b> – a single item of data  
+Example: Student Name
+
+</p>
+
+<p>
+
+<b>Record</b> – a collection of related fields  
+Example: One student's details
+
+</p>
+
+<p>
+
+<b>File</b> – a collection of records  
+Example: All students in a school
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- SERIAL FILE -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Serial File Organisation</h2>
+
+<p>
+
+Records are stored in the order they are entered.
+
+</p>
+
+<p>
+
+New records are added at the end of the file.
+
+</p>
+
+</div>
+
+
+<div class="diagram">
+
+<h3>Serial File Storage</h3>
+
+<svg viewBox="0 0 420 200">
+
+<rect x="40" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<rect x="120" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<rect x="200" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<rect x="280" y="80" width="70" height="40"
+fill="#e9f7e6" stroke="#1e4a32"/>
+
+<text x="60" y="105">R1</text>
+<text x="140" y="105">R2</text>
+<text x="220" y="105">R3</text>
+<text x="300" y="105">R4</text>
+
+</svg>
+
+</div>
+
+</div>
+
+
+
+<!-- SEQUENTIAL FILE -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Sequential File Organisation</h2>
+
+<p>
+
+Records are stored in a sorted order using a key field.
+
+</p>
+
+<p>
+
+Example: Student records sorted by Student ID.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- DIRECT FILE -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Direct (Random) File Organisation</h2>
+
+<p>
+
+Records can be accessed directly using their address.
+
+</p>
+
+<p>
+
+This is commonly used in systems that require fast access to records.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- COMPARISON TABLE -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Comparison of File Organisations</h2>
+
+<table>
+
+<tr>
+<th>Type</th>
+<th>How Records Are Stored</th>
+<th>Advantages</th>
+</tr>
+
+<tr>
+<td>Serial</td>
+<td>In the order entered</td>
+<td>Simple to implement</td>
+</tr>
+
+<tr>
+<td>Sequential</td>
+<td>Sorted order</td>
+<td>Efficient searching</td>
+</tr>
+
+<tr>
+<td>Direct</td>
+<td>Accessed by address</td>
+<td>Very fast access</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+
+
+<!-- PRACTICE -->
+
+<div class="section">
+
+<div class="quiz">
+
+<h3>Practice Question</h3>
+
+<p>
+
+What is the difference between a record and a file?
+
+</p>
+
+<button onclick="reveal('a1')">
+Reveal Answer
+</button>
+
+<p id="a1" style="display:none">
+
+A record is a collection of related fields,
+while a file is a collection of records.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- QUIZ -->
+
+<div class="section">
+
+<div class="quiz">
+
+<h3>Quick Quiz</h3>
+
+<p>
+
+Which file organisation stores records in sorted order?
+
+</p>
+
+<label>
+<input type="radio" name="q1" value="a">
+Serial
+</label><br>
+
+<label>
+<input type="radio" name="q1" value="b">
+Sequential
+</label><br>
+
+<label>
+<input type="radio" name="q1" value="c">
+Direct
+</label>
+
+<br><br>
+
+<button onclick="checkAnswer('q1','b')">
+Check Answer
+</button>
+
+<p id="q1Result"></p>
+
+</div>
+
+</div>
+
+
+
+<!-- RECAP -->
+
+<div class="section">
+
+<div class="info-box">
+
+<h2>Lesson Recap</h2>
+
+<ul>
+
+<li>Data is organised into fields, records and files.</li>
+
+<li>Serial files store records in the order entered.</li>
+
+<li>Sequential files store records in sorted order.</li>
+
+<li>Direct files allow fast access to records.</li>
+
+</ul>
+
+<h3>Homework</h3>
+
+<p>
+
+Give one advantage of sequential file organisation.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div style="margin-top:40px">
+
+<a href="lesson9.html">
+
+<button style="padding:14px 26px;font-size:16px">
+
+Next Lesson → File Access Methods
+
+</button>
+
+</a>
+
+</div>
+
+
+
+</div>
+
+</body>
+</html>
